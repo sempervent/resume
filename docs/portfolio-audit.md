@@ -33,4 +33,4 @@ Two to four of these are selected per commercial profile. See `profiles/`.
 
 ## Ownership
 
-Employer systems named in employment history (WSTAMP, NAERM-RTSA, Bold Penguin services, and OpenSAMPL) are not listed as personal projects. PARQONAUT, DOTS, and NUMBRANE are public repositories under the owner's account and are described as independent open source.
+Employer systems named in employment history (WSTAMP, NAERM, Bold Penguin services, and OpenSAMPL) are not listed as personal projects. The 2026 TeX says NAERM-RTSA; generated text uses NAERM at the owner's request. PARQONAUT, DOTS, and NUMBRANE are public repositories under the owner's account and are described as independent open source.

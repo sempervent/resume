@@ -14,7 +14,7 @@ uv run career-docs validate
 uv run career-docs build --all
 ```
 
-PDFs land in `dist/<profile>/`. You need `pdflatex`, `pdftotext`, and `pdfinfo` locally, or use the container below. Public builds do not need a phone number or email address.
+PDFs land in `dist/<profile>/`. Step-by-step use, including one profile, local contact details, a job packet, and the Docker build, is in [docs/using.md](docs/using.md).
 
 Profiles:
 
@@ -28,40 +28,6 @@ Profiles:
 | `academic_cv` | Full CV, including publications |
 
 Commercial résumés are limited to two pages. The academic CV is not.
-
-## Local development
-
-Requirements: Python 3.12 (uv will provision it), `uv`, and a TeX install that provides `pdflatex` plus `geometry`, `hyperref`, and `lmodern`. Poppler provides `pdftotext` and `pdfinfo`.
-
-```bash
-uv sync
-uv run ruff check src tests
-uv run ruff format --check src tests
-uv run pytest
-make test
-make build-all
-```
-
-Useful commands:
-
-```bash
-uv run career-docs profiles
-uv run career-docs build --profile staff_engineer
-uv run career-docs audit
-uv run career-docs export-context --profile staff_engineer
-```
-
-`export-context` writes a Markdown brief for an external model. It omits private contact details.
-
-To put a phone number or email on a local copy only:
-
-```bash
-cp config/private.example.yaml config/private.yaml
-# edit config/private.yaml
-uv run career-docs build --profile data_architect --contact
-```
-
-`config/private.yaml` is gitignored. Do not put a street address in it. The generator rejects that key.
 
 ## Container build
 
@@ -100,32 +66,9 @@ Edit YAML under `data/`. Profiles under `profiles/` only choose emphasis, order,
 4. Select the achievements from the profiles that should show them.
 5. Run `uv run career-docs validate` and `uv run career-docs build --all`.
 
-Every achievement needs a source path, a verification status, and a visibility value. Leave `metrics` empty unless a number is in a cited source. Do not invent volumes, savings, team sizes, or adoption figures. `review_required: true` means the statement can still render, and application manifests flag it for a human read.
+Every achievement needs a source path, a verification status, and a visibility value. Leave `metrics` empty unless a number is in a cited source. Put the public wording in `statement`. Record the same figure under `metrics` with that source. Do not invent volumes, savings, team sizes, or adoption figures. `review_required: true` means the statement can still render, and application manifests flag it for a human read.
 
 Résumé statements already in this repository are owner-provided evidence. They are not independently verified employment records.
-
-## Tailored résumé and cover letter
-
-Copy `examples/application.example.yaml` to a gitignored path such as `private/application.yaml`. Use a fictional example only in Git. Real employer names belong in `private/`.
-
-```bash
-mkdir -p private
-uv run career-docs application \
-  --input private/application.yaml \
-  --output-dir private/example-company
-```
-
-The command checks achievement and project ids, rejects private or restricted records, and writes:
-
-- `resume.tex`, `resume.pdf`, `resume.md`, `resume.txt`
-- `cover_letter.tex`, `cover_letter.pdf`, `cover_letter.md`, `cover_letter.txt`
-- `manifest.yaml`
-
-The manifest separates machine-checked ids from prose that still needs a human read. Nothing is submitted anywhere.
-
-If `cover_letter.paragraphs` is empty, the letter is filled from a fixed template plus the selected achievement statements. A supplied paragraph list is rendered as written and marked for review. The workflow does not call an LLM.
-
-An external model may draft the YAML. It must not edit `data/`. Prompts for that handoff are in `prompts/`. Repository rules for agents are in `AGENTS.md`.
 
 ## Privacy
 
@@ -133,24 +76,26 @@ Public profile builds use the city and region in `identity.yaml` and the public 
 
 Application output is refused if the destination is inside this repository and not gitignored.
 
-## Validation and tests
+## Development
 
 ```bash
-uv run career-docs validate
-uv run career-docs audit
+uv run ruff check src tests
+uv run ruff format --check src tests
 uv run pytest
+make test
 ```
 
 Tests cover schema and reference checks, LaTeX escaping, Markdown and plain text, application manifests, invalid input, private-data exclusion, and PDF compilation when `pdflatex` is installed. Plain-text extraction is an ATS-oriented check. It is not a certification that every applicant-tracking system will parse the file.
 
 ## Layout
 
-`src/career_docs/` is the generator. `templates/` holds Jinja templates. `schemas/` describes the Pydantic models as JSON Schema. `docs/` holds the repository audit, portfolio audit, achievement questions, and privacy notes. `archive/README.md` explains why historical résumés were left in place.
+`src/career_docs/` is the generator. `templates/` holds Jinja templates. `schemas/` describes the Pydantic models as JSON Schema. `docs/using.md` is the runbook. The other files in `docs/` are the repository audit, portfolio audit, achievement questions, and privacy notes. `archive/README.md` explains why historical résumés were left in place.
 
 There is no license file. Historical content stays unlicensed until the owner chooses one. This change does not add a license.
 
 ## Further reading
 
+- `docs/using.md`
 - `docs/repository-audit.md`
 - `docs/portfolio-audit.md`
 - `docs/achievement-verification.md`

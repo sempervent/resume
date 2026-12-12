@@ -154,15 +154,15 @@ records:
     achievement_ids:
       - specrabella-client-consulting
       - specrabella-postgres-design
+      - resurety-energy-application
     sources:
       - 2026/2026-jng-revamped.tex
       - 2026/2026-jng-cv.tex
+      - docs/achievement-verification.md
     notes: >
-      Year precision only. The 2026 résumés place several 2018 contract
-      activities under Specrabella, including an energy-informatics map
-      application. experience.txt attributes that application to REsurety and a
-      short PHP and Vagrant engagement to DC Energy. Those employers are stored
-      separately. The overlapping map-application claim is not repeated here.
+      Year precision only. The owner assigned the map-based energy application
+      to Specrabella as contract work for REsurety. The résumé spelling
+      Specrabella is kept. DC Energy remains a separate employer.
 
   - id: dc-energy-2018
     organization: DC Energy, Inc.
@@ -194,22 +194,22 @@ records:
     location: Boston, MA
     remote_status: unknown
     employment_type: contract
-    responsibilities:
-      - Build an interactive energy-informatics application.
+    responsibilities: []
     technologies:
       - R
       - Shiny
       - JavaScript
       - Snowflake
-    achievement_ids:
-      - resurety-energy-application
+    achievement_ids: []
     sources:
       - experience.txt
+      - docs/achievement-verification.md
+    featured: false
     notes: >
-      experience.txt is the only source that names REsurety. The 2026 résumés
-      describe a similar Leaflet, Shiny, and Snowflake application under
-      Specrabella. The statement stays with the employer named in experience.txt
-      and is marked for owner review.
+      experience.txt names this title at REsurety. The owner later assigned the
+      map application to Specrabella as contract work for REsurety, so the
+      achievement renders there. This record stays as the earlier source and
+      is not selected by a profile.
 
   - id: microbial-insights-2016
     organization: Microbial Insights

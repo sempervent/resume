@@ -28,12 +28,24 @@ achievements:
     statement: >
       Build raster and vector processing pipelines with Airflow, Prefect,
       Python, object storage, and geospatial libraries for repeatable ingestion
-      and operational analytics.
+      and operational analytics. The Prefect deployment runs more than 20
+      ad-hoc flows, and that set is still growing, plus 3 scheduled flows.
     categories: [data-engineering, geospatial-engineering, platform-engineering]
     technologies: [Airflow, Prefect, Python]
     verification:
       status: source-supported
-      sources: [2026/2026-jng-revamped.tex, 2026/2026-jng-cv.tex]
+      sources: [2026/2026-jng-revamped.tex, 2026/2026-jng-cv.tex, docs/achievement-verification.md]
+    metrics:
+      - name: ad-hoc Prefect flows
+        value: "more than 20, and growing"
+        verification:
+          status: source-supported
+          sources: [docs/achievement-verification.md]
+      - name: scheduled Prefect flows
+        value: "3"
+        verification:
+          status: source-supported
+          sources: [docs/achievement-verification.md]
 
   - id: ornl-spatial-database-analytics
     employment_id: ornl-gsa-2023
@@ -67,11 +79,11 @@ achievements:
     technologies: [Kafka, TimescaleDB, Airflow, AWS]
     verification:
       status: source-supported
-      sources: [2026/2026-jng-revamped.tex]
-    review_required: true
+      sources: [2026/2026-jng-revamped.tex, docs/achievement-verification.md]
     disclosure_notes: >
-      The published résumé adds an adjective about parcel sensitivity. That
-      adjective is omitted until the owner confirms the public wording.
+      The owner confirmed this public wording and that Kafka, TimescaleDB, and
+      AWS may be named together. The sensitivity adjective from the 2026 TeX
+      stays omitted.
 
   - id: ornl-llm-data-discovery
     employment_id: ornl-gsa-2023
@@ -84,6 +96,10 @@ achievements:
     verification:
       status: source-supported
       sources: [2026/2026-jng-revamped.tex]
+    disclosure_notes: >
+      The owner stated that the retrieval-augmented workflow is not public.
+      This sentence is the wording already published in the 2026 résumé. Do
+      not describe the workflow as a released tool or add a user count.
 
   - id: ornl-python-modernization
     employment_id: ornl-gsa-2023
@@ -102,56 +118,96 @@ achievements:
     statement: >
       Designed centralized development and deployment workflows using GitHub
       Actions, AWS services, and reusable Python modules, improving consistency
-      of delivery across engineering teams.
+      of delivery across three engineering teams.
     categories: [platform-engineering, developer-productivity, technical-leadership]
     technologies: [GitHub Actions, AWS, Python]
     verification:
       status: source-supported
-      sources: [2026/2026-jng-revamped.tex]
+      sources: [2026/2026-jng-revamped.tex, docs/achievement-verification.md]
+    metrics:
+      - name: engineering teams on the shared path
+        value: "3"
+        verification:
+          status: source-supported
+          sources: [docs/achievement-verification.md]
 
   - id: bold-penguin-prefect-migration
     employment_id: bold-penguin-2022
     statement: >
       Led migration of workflow deployments, flows, and tasks from Prefect 1 to
-      Prefect 2, standardizing orchestration patterns across engineering teams.
+      Prefect 2, standardizing orchestration patterns across three engineering
+      teams.
     categories: [data-engineering, platform-engineering, technical-leadership]
     technologies: [Python, Prefect, AWS]
     verification:
       status: source-supported
-      sources: [2026/2026-jng-revamped.tex]
+      sources: [2026/2026-jng-revamped.tex, docs/achievement-verification.md]
+    metrics:
+      - name: engineering teams on the shared path
+        value: "3"
+        verification:
+          status: source-supported
+          sources: [docs/achievement-verification.md]
 
   - id: bold-penguin-runtime-routing
     employment_id: bold-penguin-2022
     statement: >
-      Built execution patterns that routed Prefect workloads to EC2 or Fargate
-      based on runtime conditions such as file size and processing requirements.
+      Built execution patterns that routed five Prefect workflow types to EC2
+      or Fargate based on price and attachment count, with inputs ranging from
+      1 to 50 attachments.
     categories: [platform-engineering, distributed-systems, data-engineering]
     technologies: [Prefect, AWS]
     verification:
       status: source-supported
-      sources: [2026/2026-jng-revamped.tex]
+      sources: [2026/2026-jng-revamped.tex, docs/achievement-verification.md]
+    metrics:
+      - name: workflow types
+        value: "5"
+        verification:
+          status: source-supported
+          sources: [docs/achievement-verification.md]
+      - name: attachments per input
+        value: "1 to 50"
+        verification:
+          status: source-supported
+          sources: [docs/achievement-verification.md]
 
   - id: bold-penguin-document-microservices
     employment_id: bold-penguin-2022
     statement: >
       Created EC2- and Fargate-backed microservices for OCR, document
-      conversion, data extraction, and backend processing workflows.
+      conversion, data extraction, and backend processing, averaging about
+      1,700 documents a day.
     categories: [software-engineering, data-engineering, distributed-systems]
     technologies: [AWS, Python]
     verification:
       status: source-supported
-      sources: [2026/2026-jng-revamped.tex]
+      sources: [2026/2026-jng-revamped.tex, docs/achievement-verification.md]
+    metrics:
+      - name: average document volume
+        value: "about 1700"
+        unit: documents per day
+        verification:
+          status: source-supported
+          sources: [docs/achievement-verification.md]
 
   - id: bold-penguin-api-message-queue
     employment_id: bold-penguin-2022
     statement: >
       Designed and maintained REST APIs and a message-queue architecture for
-      high-load document-processing services.
+      document-processing services that averaged about 1,700 documents a day.
     categories: [api-design, distributed-systems, software-engineering]
     technologies: [REST, Python]
     verification:
       status: source-supported
-      sources: [2026/2026-jng-revamped.tex, 2026/2026-jng-cv.tex]
+      sources: [2026/2026-jng-revamped.tex, 2026/2026-jng-cv.tex, docs/achievement-verification.md]
+    metrics:
+      - name: average document volume
+        value: "about 1700"
+        unit: documents per day
+        verification:
+          status: source-supported
+          sources: [docs/achievement-verification.md]
 
   - id: bold-penguin-cicd
     employment_id: bold-penguin-2022
@@ -168,12 +224,24 @@ achievements:
     employment_id: ornl-de-2019
     statement: >
       Replaced a brittle cron-based web-scraping process with an Airflow ETL
-      workflow deployed on Kubernetes and cloud infrastructure.
+      workflow deployed on Kubernetes and cloud infrastructure. That Airflow
+      pipeline covered about 95% of utilities.
     categories: [data-engineering, platform-engineering]
     technologies: [Airflow, Kubernetes, Python]
     verification:
       status: source-supported
-      sources: [2026/2026-jng-revamped.tex, experience.txt]
+      sources: [2026/2026-jng-revamped.tex, experience.txt, docs/achievement-verification.md]
+    metrics:
+      - name: utility coverage
+        value: "about 95"
+        unit: percent
+        verification:
+          status: source-supported
+          sources: [docs/achievement-verification.md]
+    disclosure_notes: >
+      The owner gave this coverage figure while answering for this achievement
+      and ornl-raster-vector-pipelines. Prefect flow counts are recorded on
+      ornl-raster-vector-pipelines.
 
   - id: ornl-wstamp-acquisition
     employment_id: ornl-de-2019
@@ -197,21 +265,30 @@ achievements:
     technologies: [Python, R]
     verification:
       status: source-supported
-      sources: [2026/2026-jng-revamped.tex, experience.txt]
+      sources: [2026/2026-jng-revamped.tex, experience.txt, docs/achievement-verification.md]
     disclosure_notes: >
-      The source does not name the recognition. No award title is added here.
+      The owner does not recall the recognition name. No award title is added.
 
   - id: ornl-naerm-services
     employment_id: ornl-de-2019
     statement: >
       Built containerized Airflow ETL workflows, Python microservices, and
-      OpenAPI REST services for NAERM-RTSA and related exchange with
-      PostgreSQL, AWS S3, AWS RDS, and MongoDB.
+      OpenAPI REST services for NAERM. The services covered multiple data
+      products, fewer than 100, using PostgreSQL, AWS S3, AWS RDS, and MongoDB.
     categories: [data-engineering, api-design, software-engineering]
     technologies: [Airflow, Python, PostgreSQL, AWS, MongoDB, OpenAPI]
     verification:
       status: source-supported
-      sources: [2026/2026-jng-revamped.tex, 2026/2026-jng-cv.tex]
+      sources: [2026/2026-jng-revamped.tex, 2026/2026-jng-cv.tex, docs/achievement-verification.md]
+    metrics:
+      - name: data products
+        value: "fewer than 100"
+        verification:
+          status: source-supported
+          sources: [docs/achievement-verification.md]
+    disclosure_notes: >
+      The 2026 résumé says NAERM-RTSA. The owner asked generated documents to
+      say NAERM.
 
   - id: ornl-misinformation-pipelines
     employment_id: ornl-de-2019
@@ -229,13 +306,19 @@ achievements:
     employment_id: ornl-de-2019
     statement: >
       Served as Software Quality Assurance board chair for the Geospatial
-      Science and Human Security Division and contributed to ORNL Data Council
-      discussions on data management, governance, and architecture.
+      Science and Human Security Division during the last year of the Data
+      Engineer appointment. The board was a standing body with a defined
+      membership. Also contributed to ORNL Data Council discussions on data
+      management, governance, and architecture.
     categories: [quality-assurance, data-governance, technical-leadership]
     technologies: []
     verification:
       status: source-supported
-      sources: [2026/2026-jng-revamped.tex, 2026/2026-jng-cv.tex]
+      sources: [2026/2026-jng-revamped.tex, 2026/2026-jng-cv.tex, docs/achievement-verification.md]
+    disclosure_notes: >
+      The owner did not give a membership count or calendar dates. This is the
+      division board, not a laboratory-wide role. The Data Engineer appointment
+      ends in 2022 at year precision, so no month range is stated.
 
   - id: ornl-wstamp-docker-ingestion
     employment_id: ornl-ds-2018
@@ -315,19 +398,21 @@ achievements:
       sources: [experience.txt]
 
   - id: resurety-energy-application
-    employment_id: resurety-2018
+    employment_id: specrabella-2018
     statement: >
-      Developed an interactive map-based energy informatics application using
-      R, Shiny, JavaScript, and Snowflake.
+      Developed an interactive map-based energy informatics application for a
+      REsurety contract, using Leaflet, Shiny, JavaScript, Snowflake, and
+      machine-learning-derived calculations.
     categories: [software-engineering, data-engineering]
-    technologies: [R, Shiny, JavaScript, Snowflake]
+    technologies: [R, Shiny, Leaflet, JavaScript, Snowflake]
     verification:
       status: source-supported
-      sources: [experience.txt]
-    review_required: true
+      sources: [2026/2026-jng-revamped.tex, experience.txt, docs/achievement-verification.md]
     disclosure_notes: >
-      The 2026 résumés describe a similar application under Specrabella and do
-      not name REsurety. Confirm which employer should carry this statement.
+      The owner assigned this work to Specrabella as contract work for
+      REsurety. experience.txt had named REsurety as the employer. The 2026
+      résumé spells the company Specrabella. The verification note spells
+      Spectrabella; the résumé spelling is unchanged.
 
   - id: microbial-ngs-pipeline
     employment_id: microbial-insights-2016

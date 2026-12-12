@@ -20,7 +20,8 @@ projects:
       plugins, and release. Latest GitHub release tag observed was v0.9.2.
       The README on main also discusses v0.12.0 work that was not the latest
       tag. The software was not executed during this review. No adoption or
-      production-customer claim is made. The README does not describe GeoParquet.
+      production-customer claim is made. On 2026-12-03 the owner stated there
+      are no downstream users yet. The README does not describe GeoParquet.
 
   - id: dots
     name: DOTS
@@ -42,7 +43,8 @@ projects:
       active. Contributors included sempervent and one additional account.
       This is a developer-environment tool, not a hosted cloud platform. The
       upstream README contains a personal email address that is intentionally
-      omitted here.
+      omitted here. On 2026-12-03 the owner stated they have no adoption or
+      install count for this project.
 
   - id: numbrane
     name: NUMBRANE
@@ -63,7 +65,9 @@ projects:
       The README describes generative audiovisual art built from algorithms and
       explicitly says it is not a generative-AI product. CI was active and
       releases v0.1.0 and v0.2.0 existed on 2026-11-24. It is not a scientific
-      data platform. The software was not executed during this review.
+      data platform. The software was not executed during this review. On
+      2026-12-03 the owner stated they have no adoption or install count for
+      this project.
 
   - id: syncscope-at-home
     name: syncscope-at-home

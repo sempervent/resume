@@ -195,10 +195,6 @@ def build_view(
         for achievement_id in chosen:
             achievement = _public_achievement(achievements, achievement_id)
             bullets.append(achievement.statement.strip())
-            metrics = renderable_metrics(achievement)
-            for metric in metrics:
-                unit = f" {metric.unit}" if metric.unit else ""
-                bullets.append(f"{metric.name}: {metric.value}{unit}")
             used_achievements.append(achievement_id)
         roles.append(
             RoleView(

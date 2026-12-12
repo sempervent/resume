@@ -17,6 +17,7 @@ from career_docs.render import (
     assert_no_template_residue,
     build_view,
     render_templates,
+    renderable_metrics,
     write_document_set,
 )
 from career_docs.validate import error_issues, validate_inventory
@@ -255,6 +256,9 @@ def render_context(inventory: Inventory, profile: Profile) -> str:
         )
         lines.append(f"  {achievement.statement.strip()}")
         lines.append(f"  sources: {', '.join(achievement.verification.sources)}")
+        for metric in renderable_metrics(achievement):
+            unit = f" {metric.unit}" if metric.unit else ""
+            lines.append(f"  metric: {metric.name} = {metric.value}{unit}")
     lines.append("")
     lines.append("## Project notes")
     lines.append("")

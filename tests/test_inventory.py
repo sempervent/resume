@@ -81,9 +81,26 @@ def test_latex_escape_handles_specials():
 
 def test_no_placeholder_metrics_in_statements(inventory):
     for achievement in inventory.achievements:
-        assert achievement.metrics == []
         assert "TODO" not in achievement.statement
         assert "TBD" not in achievement.statement
+        for metric in achievement.metrics:
+            assert metric.verification.sources
+            assert metric.verification.status.value == "source-supported"
+            assert metric.review_required is False
+            assert metric.value.strip()
+
+
+def test_owner_answers_are_applied(inventory):
+    achievements = inventory.achievement_map()
+    energy = achievements["resurety-energy-application"]
+    assert energy.employment_id == "specrabella-2018"
+    assert energy.review_required is False
+    assert achievements["ornl-parcel-monitoring"].review_required is False
+    naerm = achievements["ornl-naerm-services"].statement
+    assert "NAERM-RTSA" not in naerm
+    assert "NAERM" in naerm
+    assert achievements["bold-penguin-prefect-migration"].metrics
+    assert inventory.employment_map()["resurety-2018"].featured is False
 
 
 def test_stacys_is_preserved_and_unselected(inventory):

@@ -48,14 +48,12 @@ roles:
       - ornl-geography-r-package
       - ornl-spatialite-database
       - ornl-zonal-statistics
-  - employment_id: resurety-2018
-    achievement_ids:
-      - resurety-energy-application
   - employment_id: dc-energy-2018
     achievement_ids:
       - dc-energy-test-environment
   - employment_id: specrabella-2018
     achievement_ids:
+      - resurety-energy-application
       - specrabella-client-consulting
       - specrabella-postgres-design
   - employment_id: microbial-insights-2016

@@ -25,7 +25,7 @@ A local untracked `2024/` directory and `out/` build directory were left untrack
 | Data scientist title | `experience.txt`: Data Scientist II, October 2018–June 2019. 2026 résumés: Data Scientist II Subcontractor, 2018–2019. | Longer title, months from `experience.txt`. |
 | Graduate title | `experience.txt`: Graduate Research Associate, July 2014–May 2016. 2026 résumés: Graduate Research Assistant, 2014–2016. | Résumé title, months from `experience.txt`. |
 | Microbial Insights title | `experience.txt`: Bioinformatician. 2026 résumés add project manager and technical sales. | Longer 2026 title. Months August 2016–February 2018 from `experience.txt`. |
-| 2018 contract employers | `experience.txt`: REsurety (Feb–Aug 2018) and DC Energy (Aug–Oct 2018). 2026 résumés fold contract work into Specrabella for 2018, including a Leaflet/Shiny/Snowflake energy application that `experience.txt` assigns to REsurety. | Three records. The map application stays on REsurety and is `review_required`. Specrabella keeps consulting and PostgreSQL statements that are not the same sentence. |
+| 2018 contract employers | `experience.txt`: REsurety (Feb–Aug 2018) and DC Energy (Aug–Oct 2018). 2026 résumés fold contract work into Specrabella for 2018, including a Leaflet/Shiny/Snowflake energy application that `experience.txt` assigns to REsurety. | Owner answer on 2026-12-03: the map application was Specrabella contract work for REsurety. It renders under Specrabella. The REsurety employment record stays in the inventory, unfeatured. DC Energy stays separate. The résumé spelling Specrabella is kept. |
 | Prefect migration leadership | 2026 CV: "Supervised a team effort." Revamped résumé: "Led migration." | Revamped wording. No team size. |
 | Stacy's Greenhouses | Only in `experience.txt` (Lead Merchandiser, 2008–2012). | Preserved, not rendered. |
 | Scala | Skill line on `2026/2026-jng-cv.tex` only. | Not added. The revamped skill list is the one in `data/skills.yaml`. |
@@ -37,11 +37,15 @@ A local untracked `2024/` directory and `out/` build directory were left untrack
 
 ## Claims that stay qualitative
 
-No source in this repository gives a data volume, workflow count, team size, cost delta, throughput, or user count. Achievement `metrics` lists are empty on purpose. "Improved consistency," "high-load," and "operational" are the owner's qualitative words and are kept where the 2026 résumé uses them. They are not backed by a number.
+Owner answers on 2026-12-03 added a few figures. Each one is stored on the achievement with `docs/achievement-verification.md` as the source. They are owner recollection, not a dashboard export. Approximate wording is preserved: about 1,700 documents a day, about 95% of utilities, more than 20 Prefect flows and still growing, and fewer than 100 NAERM data products. Exact counts are three Bold Penguin engineering teams, five workflow types, attachments from 1 to 50, and 3 scheduled Prefect flows. No cost delta, user count, or open-source adoption figure was added.
 
-The parcel-monitoring bullet in the published résumé uses a sensitivity adjective. The generated statement names the stack and the tracking application without that adjective, and `ornl-parcel-monitoring` is `review_required`.
+Raster collection size and geometry counts stay out. The owner said none can be explained publicly.
 
-`ornl-covid-tracking` says distinguished recognition because both `experience.txt` and the revamped résumé say that. The award name is not in the source, so none is added.
+The parcel-monitoring bullet in the published résumé uses a sensitivity adjective. The owner confirmed the generated wording, including Kafka, TimescaleDB, and AWS. The adjective stays omitted.
+
+`ornl-covid-tracking` says distinguished recognition because both `experience.txt` and the revamped résumé say that. The owner does not recall the award name, so none is added.
+
+The retrieval-augmented discovery sentence stays the 2026 résumé wording. The owner said the workflow itself is not public.
 
 ## Stale or commercial-unfit detail
 
@@ -66,4 +70,4 @@ Historical TeX sources contained two residential street addresses, a mobile numb
 
 ## Unresolved questions
 
-See `docs/achievement-verification.md` and the `review_required` flags. The highest-priority factual question is which 2018 employer owns the energy-informatics map application: REsurety, Specrabella, or both for different parts of the work.
+The 2018 map-application employer is resolved. See `docs/achievement-verification.md` for the remaining open item: whether GCP and Azure on the skill list overstate hands-on use. The owner has not answered that.
